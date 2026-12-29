@@ -2,119 +2,120 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Пиротехника — энциклопедия эффектов</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пиротехника — энциклопедия</title>
 <style>
-:root{
-  --bg:#090b10;--panel:#11151d;--panel2:#171d28;--text:#eef2f8;--muted:#a8b1c1;
-  --red:#ff3d4f;--blue:#4c8dff;--green:#42d69a;--line:#273142;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f8f9fa;--white:#fff;--ink:#202122;--muted:#54595d;--link:#0645ad;--line:#a7a9ac;--soft:#eaecf0;--accent:#b32424}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.65;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(255,61,79,.14),transparent 35%),
-    radial-gradient(ellipse at 88% 16%,rgba(76,141,255,.13),transparent 33%),
-    radial-gradient(ellipse at 45% 85%,rgba(66,214,154,.08),transparent 35%),var(--bg);
-}
-header{position:sticky;top:0;z-index:5;background:rgba(9,11,16,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.logo span{color:var(--red)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
-nav a:hover{color:white}
-main{max-width:1150px;margin:auto;padding:34px 22px 70px}
-.hero{padding:62px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.kicker{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-h1{font-size:clamp(36px,6vw,66px);line-height:1.06;margin:14px 0 20px;letter-spacing:-.04em}
-h1 em{font-style:normal;color:var(--red)}
-.lead{max-width:620px;color:var(--muted);font-size:17px}
-.hero-art{min-height:260px;border:1px solid var(--line);border-radius:4px;overflow:hidden;position:relative;background:linear-gradient(135deg,#171d28,#090b10)}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);animation:glow 5s ease-in-out infinite alternate}
-.hero-art:before{width:180px;height:180px;background:radial-gradient(circle,rgba(255,61,79,.7),transparent 68%);top:15%;left:10%}
-.hero-art:after{width:230px;height:230px;background:radial-gradient(circle,rgba(76,141,255,.65),transparent 68%);bottom:-15%;right:5%;animation-delay:1.2s}
-.art-label{position:absolute;bottom:20px;left:22px;z-index:1;color:#dfe7f4;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-@keyframes glow{from{transform:scale(.85);opacity:.55}to{transform:scale(1.2);opacity:1}}
-section{margin-top:36px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
-h2{font-size:26px;letter-spacing:-.02em}
-.section-head p{color:var(--muted);font-size:14px;max-width:520px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-5px);border-color:#48566d}
-.media{height:210px;background:#0c1017;overflow:hidden}
-.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
-.card-body{padding:20px}
-.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--blue)}
-.card h3{font-size:21px;margin:7px 0 8px}
-.card p{font-size:14px;color:var(--muted)}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.info article{padding:24px;background:var(--panel);border:1px solid var(--line)}
-.info article:nth-child(2){border-top:2px solid var(--green)}
-.info article:nth-child(1){border-top:2px solid var(--red)}
-.info p{color:var(--muted);font-size:14px;margin-top:8px}
-.warning{margin-top:22px;padding:18px 20px;border-left:3px solid var(--red);background:rgba(255,61,79,.08);color:#dbe1ec;font-size:14px}
-footer{border-top:1px solid var(--line);padding:26px 22px;color:var(--muted);text-align:center;font-size:13px}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.grid{grid-template-columns:1fr 1fr}.hero-art{min-height:200px}}
-@media(max-width:560px){.grid,.info{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.media{height:230px}.section-head{align-items:flex-start;flex-direction:column}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #c8ccd1}
+.top{max-width:1240px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+.mark{font: bold 27px Georgia,"Times New Roman",serif;white-space:nowrap}
+.mark small{display:block;font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+.search{margin-left:auto;width:min(330px,42%);padding:8px 11px;border:1px solid #a2a9b1;background:#fff;color:#202122}
+.layout{max-width:1240px;margin:auto;padding:28px 24px 60px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:34px}
+aside{font-size:13px;color:var(--muted)}
+aside h3{font-size:14px;color:#202122;border-bottom:1px solid var(--line);padding-bottom:5px;margin:0 0 10px}
+aside a{display:block;padding:4px 0}
+main{min-width:0}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:24px;font-size:13px}
+.tabs span{color:var(--muted)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+h1{font-size:36px;line-height:1.2;margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
+p{margin:12px 0}
+h2{font-size:25px;border-bottom:1px solid var(--line);padding-bottom:5px;margin:28px 0 12px}
+h3{font-size:19px;margin:20px 0 8px}
+.infobox{float:right;width:285px;margin:0 0 18px 22px;border:1px solid var(--line);background:#f8f9fa;padding:5px;font-size:13px}
+.infobox-title{text-align:center;font-weight:bold;font-size:17px;padding:8px}
+.infobox img{width:100%;height:auto;display:block}
+.infobox video{width:100%;display:block}
+.infobox figcaption{font-size:12px;color:var(--muted);padding:6px}
+.infobox table{width:100%;border-collapse:collapse}
+.infobox th,.infobox td{text;padding:6px;border-top:1px solid #c8ccd1;text-align:left;vertical-align:top}
+.infobox th{width:38%;background:#eaecf0;font-weight:normal}
+.contents{display:table;background:#fff;border:1px solid var(--line);padding:13px 22px;margin:20px 0;min-width:220px}
+.contents strong{display:block;text-align:center;margin-bottom:6px}
+.contents ol{margin:0;padding-left:22px}
+.contents li{padding:2px 0}
+.notice{border-left:3px solid #b32424;background:#f1f2f3;padding:10px 14px;margin:18px 0;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.gallery figure{margin:0;border:1px solid var(--line);background:#fff;padding:5px}
+.gallery img{width:100%;height:170px;object-fit:cover;display:block}
+.gallery figcaption{font-size:12px;color:var(--muted);padding:7px 4px}
+footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22px 24px;color:var(--muted);font-size:12px}
+.reveal{opacity:0;transform:translateY(12px);filter:blur(2px);transition:opacity .55s,transform .55s,filter .55s}
+.reveal.show{opacity:1;transform:none;filter:none}
+@media(max-width:900px){.layout{grid-template-columns:150px minmax(0,1fr);gap:22px}.infobox{width:245px}}
+@media(max-width:680px){.top{flex-wrap:wrap}.search{margin-left:0;width:100%}.layout{display:block;padding:18px 16px 45px}aside{display:none}.infobox{float:none;width:min(100%,360px);margin:18px auto}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:140px}h1{font-size:30px}.tabs{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="nav">
-    <div class="logo">PYRO<span>/</span>pedia</div>
-    <nav><a href="#catalog">Каталог</a><a href="#effects">Эффекты</a><a href="#safety">Безопасность</a></nav>
-  </div>
-</header>
+<header><div class="top">
+  <div class="mark">Пиротехника<small>Материал энциклопедии</small></div>
+  <input class="search" type="search" placeholder="Поиск по энциклопедии" aria-label="Поиск">
+</div></header>
+<div class="layout">
+<aside>
+  <h3>Содержание сайта</h3>
+  <a href="#intro">Введение</a><a href="#types">Основные виды</a><a href="#gallery">Галерея</a><a href="#video">Видео</a><a href="#safety">Безопасность</a>
+  <h3 style="margin-top:24px">Навигация</h3>
+  <a href="#intro">Главная статья</a><a href="#types">Категории</a><a href="#safety">Правила</a>
+</aside>
 <main>
-  <section class="hero">
-    <div>
-      <div class="kicker">Визуальная энциклопедия</div>
-      <h1>Мир ярких<br><em>пиротехнических</em> эффектов</h1>
-      <p class="lead">Краткий обзор популярных видов праздничной пиротехники, их визуальных особенностей и базовых правил безопасности.</p>
-    </div>
-    <div class="hero-art"><div class="art-label">Свет · цвет · праздничное шоу</div></div>
-  </section>
+  <div class="tabs"><a href="#intro">Статья</a><span>Обсуждение</span><span>Читать</span><span>Править</span><span>История</span></div>
+  <h1 id="intro">Пиротехника</h1>
+  <div class="subtitle">Материал из любительской энциклопедии · Праздничные эффекты</div>
 
-  <section id="catalog">
-    <div class="section-head"><div><div class="kicker">Каталог</div><h2>Виды пиротехники</h2></div><p>Карточки можно дополнить описаниями и другими фотографиями. Изображения берутся из файлов рядом с index.html.</p></div>
-    <div class="grid">
-      <article class="card">
-        <div class="media"><img src="IMG_ff0033df-7222-457e-9145-c50425533ae6.jpg" alt="Иллюстрация пиротехнического эффекта"></div>
-        <div class="card-body"><div class="tag">Салютные изделия</div><h3>Корсары</h3><p>Изделия с громким хлопком. Использовать только сертифицированную продукцию и строго по инструкции производителя.</p></div>
-      </article>
-      <article class="card">
-        <div class="media"><img src="IMG_d8d74bc3-4710-4a23-ab23-be6043d91d71.png" alt="Праздничные огни"></div>
-        <div class="card-body"><div class="tag">Световые эффекты</div><h3>Огни и искры</h3><p>Разноцветные световые эффекты для праздничной атмосферы. Не держать изделия в руках, если это не предусмотрено инструкцией.</p></div>
-      </article>
-      <article class="card">
-        <div class="media"><img src="IMG_246e6b9b-db72-4cd9-8a1c-df2ea98be2c9.jpg" alt="Пиротехника на праздничном фоне"></div>
-        <div class="card-body"><div class="tag">Праздничные эффекты</div><h3>Пиротехнические шоу</h3><p>Сочетание цвета, света и звука. Масштабные эффекты лучше доверять профессиональным операторам.</p></div>
-      </article>
-    </div>
-  </section>
+  <figure class="infobox reveal">
+    <div class="infobox-title">Пиротехнические изделия</div>
+    <img src="IMG_ff0033df-7222-457e-9145-c50425533ae6.jpg" alt="Изображение пиротехники">
+    <figcaption>Пример визуального оформления пиротехнической темы</figcaption>
+    <table><tr><th>Разновидности</th><td>Хлопки, световые эффекты, салюты</td></tr><tr><th>Назначение</th><td>Праздничные и сценические эффекты</td></tr><tr><th>Риск</th><td>Требует соблюдения правил безопасности</td></tr></table>
+  </figure>
 
-  <section id="effects">
-    <div class="section-head"><div><div class="kicker">Медиа</div><h2>Видео эффектов</h2></div><p>Видео запускается автоматически, без звука, и повторяется как GIF-анимация.</p></div>
-    <div class="card">
-      <div class="media" style="height:min(55vw,480px)">
-        <video src="134017-758543913_medium.mp4" autoplay muted loop playsinline></video>
-      </div>
-      <div class="card-body"><div class="tag">Автовоспроизведение · бесконечный цикл</div><h3>Движение и цвет</h3><p>Чтобы видео работало, положи MP4 в ту же папку, что и этот HTML-файл.</p></div>
-    </div>
-  </section>
+  <p><b>Пиротехника</b> — изделия и устройства, создающие световые, звуковые, дымовые или другие эффекты за счёт химических реакций. Она применяется в праздничных мероприятиях, сценических постановках и профессиональных шоу.</p>
+  <p>Пиротехнические изделия отличаются назначением, характером эффекта и уровнем опасности. Для использования необходимо учитывать маркировку, возрастные ограничения и местные правила.</p>
 
-  <section id="safety">
-    <div class="section-head"><div><div class="kicker">Важно</div><h2>Безопасность прежде всего</h2></div></div>
-    <div class="info">
-      <article><h3>Ответственное использование</h3><p>Пиротехника может быть опасной. Соблюдай возрастные ограничения, местные законы и инструкцию на упаковке. Не используй изделия в помещении или рядом с людьми, животными и зданиями.</p></article>
-      <article><h3>Если изделие не сработало</h3><p>Не пытайся повторно поджигать, разбирать или проверять его. Отойди и действуй согласно инструкции производителя и местным правилам безопасности.</p></article>
-    </div>
-    <div class="warning">Сайт носит информационный характер. Не содержит инструкций по изготовлению, модификации или запуску пиротехнических изделий.</div>
-  </section>
+  <div class="contents reveal"><strong>Содержание</strong><ol><li><a href="#types">Основные виды</a></li><li><a href="#gallery">Галерея изображений</a></li><li><a href="#video">Видео</a></li><li><a href="#safety">Безопасность</a></li></ol></div>
+
+  <h2 id="types">Основные виды</h2>
+  <h3>Корсары</h3>
+  <p>Пиротехнические изделия, создающие преимущественно звуковой эффект. Конкретные характеристики зависят от типа изделия и его заводской маркировки.</p>
+  <h3>Световые огни</h3>
+  <p>Изделия, предназначенные для создания ярких искр, свечения и цветовых эффектов. Внешний вид и продолжительность эффекта могут различаться.</p>
+  <h3>Салюты и шоу</h3>
+  <p>Комбинации разноцветных световых эффектов, которые обычно используют на открытых площадках. Организацию крупных шоу следует поручать специалистам.</p>
+
+  <h2 id="gallery">Галерея изображений</h2>
+  <div class="gallery reveal">
+    <figure><img src="IMG_ff0033df-7222-457e-9145-c50425533ae6.jpg" alt="Пиротехника, изображение 1"><figcaption>Корсары и пиротехнические изделия</figcaption></figure>
+    <figure><img src="IMG_d8d74bc3-4710-4a23-ab23-be6043d91d71.png" alt="Пиротехника, изображение 2"><figcaption>Световые эффекты</figcaption></figure>
+    <figure><img src="IMG_246e6b9b-db72-4cd9-8a1c-df2ea98be2c9.jpg" alt="Пиротехника, изображение 3"><figcaption>Праздничная пиротехника</figcaption></figure>
+  </div>
+
+  <h2 id="video">Видео</h2>
+  <p>Видео демонстрации визуальных эффектов. Воспроизведение начинается автоматически без звука и повторяется по кругу.</p>
+  <figure class="infobox reveal" style="float:none;width:min(100%,650px);margin:16px 0">
+    <video src="134017-758543913_medium.mp4" autoplay muted loop playsinline controls></video>
+    <figcaption>Видео из локального файла проекта</figcaption>
+  </figure>
+
+  <h2 id="safety">Безопасность</h2>
+  <div class="notice">Пиротехника может привести к травмам и пожарам. Не разбирай и не модифицируй изделия, не используй их в помещении и рядом с людьми, животными или зданиями. Следуй инструкции производителя, возрастным ограничениям и местным законам. Не сработавшее изделие не пытайся запускать повторно.</div>
+  <p>Эта статья носит информационный характер и не является инструкцией по изготовлению или запуску пиротехники.</p>
 </main>
-<footer>PYRO/pedia — энциклопедия праздничных эффектов · Информационный проект</footer>
+</div>
+<footer>Энциклопедическая статья · Учебный веб-проект · Содержание и изображения можно редактировать в HTML</footer>
+<script>
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+ items.forEach(el=>observer.observe(el));
+}else{items.forEach(el=>el.classList.add('show'))}
+</script>
 </body>
 </html>
