@@ -16,9 +16,9 @@ header{background:#fff;border-bottom:1px solid #c8ccd1}
 .mark small{display:block;font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
 .search{margin-left:auto;width:min(330px,42%);padding:8px 11px;border:1px solid #a2a9b1;background:#fff;color:#202122}
 .layout{max-width:1240px;margin:auto;padding:28px 24px 60px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:34px}
-aside{font-size:13px;color:var(--muted)}
-aside h3{font-size:14px;color:#202122;border-bottom:1px solid var(--line);padding-bottom:5px;margin:0 0 10px}
-aside a{display:block;padding:4px 0}
+aside{font-size:13px;color:var(--muted);font-weight:700}
+aside h3{font-size:14px;color:#202122;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:5px;margin:0 0 10px}
+aside a{display:block;padding:4px 0;font-weight:700}
 main{min-width:0}
 .tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:24px;font-size:13px}
 .tabs span{color:var(--muted)}
@@ -46,8 +46,13 @@ h3{font-size:19px;margin:20px 0 8px}
 .gallery img{width:100%;height:170px;object-fit:cover;display:block}
 .gallery figcaption{font-size:12px;color:var(--muted);padding:7px 4px}
 footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22px 24px;color:var(--muted);font-size:12px}
-.reveal{opacity:0;transform:translateY(12px);filter:blur(2px);transition:opacity .55s,transform .55s,filter .55s}
-.reveal.show{opacity:1;transform:none;filter:none}
+
+/* Двунаправленная анимация при скролле (вниз и вверх) */
+.reveal{opacity:0;filter:blur(2px);transition:opacity .45s ease,transform .45s ease,filter .45s ease;will-change:transform,opacity}
+.reveal.from-top{transform:translateY(-16px)}
+.reveal.from-bottom{transform:translateY(16px)}
+.reveal.show{opacity:1;transform:translateY(0);filter:none}
+
 @media(max-width:900px){.layout{grid-template-columns:150px minmax(0,1fr);gap:22px}.infobox{width:245px}}
 @media(max-width:680px){.top{flex-wrap:wrap}.search{margin-left:0;width:100%}.layout{display:block;padding:18px 16px 45px}aside{display:none}.infobox{float:none;width:min(100%,360px);margin:18px auto}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:140px}h1{font-size:30px}.tabs{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;opacity:1;transform:none;filter:none}}
@@ -61,16 +66,16 @@ footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22p
 <div class="layout">
 <aside>
   <h3>Содержание сайта</h3>
-  <a href="#intro">Введение</a><a href="#types">Основные виды</a><a href="#gallery">Галерея</a><a href="#video">Видео</a><a href="#safety">Безопасность</a>
+  <a href="#intro">Введение</a><a href="#types">Основные виды</a><a href="#safety">Безопасность</a>
   <h3 style="margin-top:24px">Навигация</h3>
-  <a href="#intro">Главная статья</a><a href="#types">Категории</a><a href="#safety">Правила</a>
+  <a href="#intro">Главная статья</a><a href="#safety">Правила</a>
 </aside>
 <main>
   <div class="tabs"><a href="#intro">Статья</a><span>Обсуждение</span><span>Читать</span><span>Править</span><span>История</span></div>
   <h1 id="intro">Пиротехника</h1>
   <div class="subtitle">Материал из любительской энциклопедии · Праздничные эффекты</div>
 
-  <figure class="infobox reveal">
+  <figure class="infobox reveal from-bottom">
     <div class="infobox-title">Пиротехнические изделия</div>
     <img src="imagesandvideo/IMG_ff0033df-7222-457e-9145-c50425533ae6.jpg" alt="Изображение пиротехники">
     <figcaption>Пример визуального оформления пиротехнической темы</figcaption>
@@ -80,7 +85,7 @@ footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22p
   <p><b>Пиротехника</b> — изделия и устройства, создающие световые, звуковые, дымовые или другие эффекты за счёт химических реакций. Она применяется в праздничных мероприятиях, сценических постановках и профессиональных шоу.</p>
   <p>Пиротехнические изделия отличаются назначением, характером эффекта и уровнем опасности. Для использования необходимо учитывать маркировку, возрастные ограничения и местные правила.</p>
 
-  <div class="contents reveal"><strong>Содержание</strong><ol><li><a href="#types">Основные виды</a></li><li><a href="#gallery">Галерея изображений</a></li><li><a href="#video">Видео</a></li><li><a href="#safety">Безопасность</a></li></ol></div>
+  <div class="contents reveal from-bottom"><strong>Содержание</strong><ol><li><a href="#types">Основные виды</a></li><li><a href="#gallery">Галерея изображений</a></li><li><a href="#video">Видео</a></li><li><a href="#safety">Безопасность</a></li></ol></div>
 
   <h2 id="types">Основные виды</h2>
   <h3>Корсары</h3>
@@ -91,7 +96,7 @@ footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22p
   <p>Комбинации разноцветных световых эффектов, которые обычно используют на открытых площадках. Организацию крупных шоу следует поручать специалистам.</p>
 
   <h2 id="gallery">Галерея изображений</h2>
-  <div class="gallery reveal">
+  <div class="gallery reveal from-bottom">
     <figure><img src="imagesandvideo/IMG_ff0033df-7222-457e-9145-c50425533ae6.jpg" alt="Пиротехника, изображение 1"><figcaption>Корсары и пиротехнические изделия</figcaption></figure>
     <figure><img src="imagesandvideo/IMG_d8d74bc3-4710-4a23-ab23-be6043d91d71.png" alt="Пиротехника, изображение 2"><figcaption>Световые эффекты</figcaption></figure>
     <figure><img src="imagesandvideo/IMG_246e6b9b-db72-4cd9-8a1c-df2ea98be2c9.jpg" alt="Пиротехника, изображение 3"><figcaption>Праздничная пиротехника</figcaption></figure>
@@ -99,7 +104,7 @@ footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22p
 
   <h2 id="video">Видео</h2>
   <p>Видео демонстрации визуальных эффектов. Воспроизведение начинается автоматически без звука и повторяется по кругу.</p>
-  <figure class="infobox reveal" style="float:none;width:min(100%,650px);margin:16px 0">
+  <figure class="infobox reveal from-bottom" style="float:none;width:min(100%,650px);margin:16px 0">
     <video src="imagesandvideo/134017-758543913_medium.mp4" autoplay muted loop playsinline disablepictureinpicture></video>
     <figcaption>Видео в режиме гифки из локального файла проекта</figcaption>
   </figure>
@@ -111,11 +116,37 @@ footer{border-top:1px solid var(--line);max-width:1190px;margin:auto;padding:22p
 </div>
 <footer>Энциклопедическая статья · Учебный веб-проект · Содержание и изображения можно редактировать в HTML</footer>
 <script>
-const items=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
- items.forEach(el=>observer.observe(el));
-}else{items.forEach(el=>el.classList.add('show'))}
+const items = document.querySelectorAll('.reveal');
+let lastScrollY = window.scrollY;
+let scrollDir = 'down';
+
+window.addEventListener('scroll', () => {
+  const currentY = window.scrollY;
+  scrollDir = currentY >= lastScrollY ? 'down' : 'up';
+  lastScrollY = currentY;
+}, { passive: true });
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.remove('from-top', 'from-bottom');
+        e.target.classList.add(scrollDir === 'down' ? 'from-bottom' : 'from-top');
+        requestAnimationFrame(() => e.target.classList.add('show'));
+      } else {
+        e.target.classList.remove('show', 'from-top', 'from-bottom');
+        e.target.classList.add(scrollDir === 'down' ? 'from-bottom' : 'from-top');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  items.forEach(el => {
+    el.classList.add('from-bottom');
+    observer.observe(el);
+  });
+} else {
+  items.forEach(el => el.classList.add('show'));
+}
 </script>
 </body>
 </html>
